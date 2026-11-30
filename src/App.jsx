@@ -1,6 +1,8 @@
 ﻿
 import { useState } from "react";
 import { register as apiRegister, login as apiLogin } from "./api.js";
+import Policy from "./Policy.jsx";
+
 import {
   Link,
   Routes,
@@ -8,6 +10,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+
 import {
   Menu,
   X,
@@ -25,12 +28,15 @@ import {
   ClipboardCheck,
   Truck,
 } from "lucide-react";
+
 import Checkout from "./Checkout";
 
 const LOGO =
   "https://totalcarcheck.co.uk/Content/images/total_car_check_logo.svg";
 
-/* HEADER */
+/* =========================================================
+   HEADER
+========================================================= */
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -91,7 +97,9 @@ function Header() {
   );
 }
 
-/* FOOTER */
+/* =========================================================
+   FOOTER
+========================================================= */
 
 function Footer() {
   return (
@@ -108,14 +116,18 @@ function Footer() {
 
         <div>
           <h3>INFORMATION</h3>
+
           <Link to="/register">Register</Link>
           <Link to="/login">Login</Link>
+
           <a href="mailto:enquiries@totalcarcheck.co.uk">
             Contact
           </a>
-          <a href="https://totalcarcheck.co.uk/PrivacyPolicy">
+
+          <Link to="/privacy-policy">
             Privacy Policy
-          </a>
+          </Link>
+
           <a href="https://totalcarcheck.co.uk/TermsAndConditions">
             Terms and Conditions
           </a>
@@ -129,9 +141,11 @@ function Footer() {
           <p>Copyright © 2026 Total Car Check</p>
 
           <h3>FOLLOW US</h3>
+
           <a href="https://twitter.com/totalcarcheck">
             @TotalCarCheck
           </a>
+
           <a href="https://www.facebook.com/totalcarcheck/">
             Facebook / TotalCarCheck
           </a>
@@ -149,7 +163,9 @@ function Footer() {
   );
 }
 
-/* SHARED PAGE LAYOUT */
+/* =========================================================
+   SHARED PAGE LAYOUT
+========================================================= */
 
 function PageLayout({ title, subtitle, children }) {
   return (
@@ -170,7 +186,9 @@ function PageLayout({ title, subtitle, children }) {
   );
 }
 
-/* HOME PAGE REGISTRATION SEARCH */
+/* =========================================================
+   HOME PAGE REGISTRATION SEARCH
+========================================================= */
 
 function RegistrationSearch() {
   const [registration, setRegistration] = useState("");
@@ -234,7 +252,9 @@ function RegistrationSearch() {
   );
 }
 
-/* HOME PAGE FEATURES */
+/* =========================================================
+   HOME PAGE FEATURES
+========================================================= */
 
 const homeFeatures = [
   {
@@ -288,7 +308,9 @@ function HomePage() {
         <div className="feature-grid">
           {homeFeatures.map((feature) => (
             <article className="feature-card" key={feature.title}>
-              <div className="feature-image">{feature.icon}</div>
+              <div className="feature-image">
+                {feature.icon}
+              </div>
 
               <h2>{feature.title}</h2>
               <p>{feature.text}</p>
@@ -341,6 +363,7 @@ function HomePage() {
       <section className="history-section">
         <div className="history-content">
           <h2>Why check a vehicle's history?</h2>
+
           <p>
             A vehicle history report can help you investigate
             recorded finance, theft, write-off, mileage and MOT
@@ -350,6 +373,7 @@ function HomePage() {
           </p>
 
           <h2>Need vehicle data for your business?</h2>
+
           <p>
             Our trade information page covers bulk voucher
             bundles and vehicle data services.
@@ -366,7 +390,9 @@ function HomePage() {
   );
 }
 
-/* PRICES PAGE */
+/* =========================================================
+   PRICES PAGE
+========================================================= */
 
 const pricePlans = [
   {
@@ -454,6 +480,7 @@ function PricesPage() {
 
       <section className="comparison-section">
         <h2>Compare our vehicle checks</h2>
+
         <p>
           Review the included features before choosing a report.
           Confirm current prices, coverage and guarantee terms
@@ -471,7 +498,9 @@ function PricesPage() {
           {comparison.map((row) => (
             <div className="comparison-row" key={row[0]}>
               {row.map((cell, index) => (
-                <span key={`${row[0]}-${index}`}>{cell}</span>
+                <span key={`${row[0]}-${index}`}>
+                  {cell}
+                </span>
               ))}
             </div>
           ))}
@@ -487,7 +516,9 @@ function PricesPage() {
   );
 }
 
-/* TRADE PAGE */
+/* =========================================================
+   TRADE PAGE
+========================================================= */
 
 const tradeBundles = [
   { quantity: 20, price: "£64.99", unit: "£2.70" },
@@ -525,9 +556,11 @@ function TradePage() {
     >
       <section className="trade-intro">
         <Truck size={48} />
+
         <h2>
           Trade Vehicle Checks – Gold Check Vouchers for UK Motor Traders
         </h2>
+
         <p>
           Looking for trusted, low-cost trade vehicle checks?
           Explore bulk Gold Check voucher bundles intended for
@@ -537,6 +570,7 @@ function TradePage() {
 
       <section className="trade-section">
         <h2>Bulk Gold Check Voucher Bundles – Trade Pricing</h2>
+
         <p>
           Prices below reproduce the figures supplied for this
           page. They are not a live quote.
@@ -576,6 +610,7 @@ function TradePage() {
         <h2>
           Bulk Vehicle Upload – Fast Trade Vehicle Checks for Multiple Cars
         </h2>
+
         <p>
           The supplied description presents a bulk upload feature
           for UK motor traders who need to process multiple
@@ -583,6 +618,7 @@ function TradePage() {
           registration numbers in one go and receiving reports
           within minutes.
         </p>
+
         <p>
           This workflow is useful to consider when buying at
           auctions, managing part-exchange vehicles or reviewing
@@ -593,6 +629,7 @@ function TradePage() {
 
       <section className="trade-section">
         <h2>Key Benefits of Bulk Vehicle Upload</h2>
+
         <div className="benefit-grid">
           {[
             "Process up to 50 registrations per batch, according to the supplied description",
@@ -611,6 +648,7 @@ function TradePage() {
 
       <section className="trade-section">
         <h2>Benefits of Buying Trade Vehicle Check Vouchers</h2>
+
         <div className="benefit-grid">
           {benefits.map((benefit) => (
             <div className="benefit-item" key={benefit}>
@@ -625,6 +663,7 @@ function TradePage() {
         <h2>Why Choose Total Car Check for Trade Vehicle Checks?</h2>
 
         <h3>AutoExpress Best Buy</h3>
+
         <p>
           The supplied page describes multiple years of AutoExpress
           Best Buy recognition for vehicle checks. Check the
@@ -632,6 +671,7 @@ function TradePage() {
         </p>
 
         <h3>The UK's Comprehensive Trade Vehicle Check</h3>
+
         <p>
           Gold Check features described in the supplied content
           include the following categories:
@@ -658,18 +698,21 @@ function TradePage() {
         <h2>Designed for the Trade – Built Around Your Workflow</h2>
 
         <h3>Use on Any Device</h3>
+
         <p>
           A mobile-friendly platform can help traders review
           vehicles from the forecourt, auction or office.
         </p>
 
         <h3>All Reports Saved in Your Account</h3>
+
         <p>
           The supplied description states that reports can be
           saved for later viewing, downloading or printing.
         </p>
 
         <h3>24-Month Voucher Validity</h3>
+
         <p>
           The supplied description states that vouchers remain
           valid for 24 months from purchase. Confirm current
@@ -677,6 +720,7 @@ function TradePage() {
         </p>
 
         <h3>Trusted by the UK Motor Trade</h3>
+
         <p>
           Vehicle checks can support decisions by independent
           dealers, garages and larger motor businesses.
@@ -685,6 +729,7 @@ function TradePage() {
 
       <section className="trade-cta">
         <h2>Interested in Trade Vehicle Checks?</h2>
+
         <p>
           Create a demo account or contact the provider for
           information about current trade products.
@@ -707,7 +752,9 @@ function TradePage() {
   );
 }
 
-/* SAMPLE REPORT DATA */
+/* =========================================================
+   SAMPLE REPORT DATA
+========================================================= */
 
 const reportSections = [
   {
@@ -920,13 +967,18 @@ const motHistory = [
   },
 ];
 
-/* REPORT COMPONENTS */
+/* =========================================================
+   REPORT COMPONENTS
+========================================================= */
 
 function ReportTable({ rows }) {
   return (
     <div className="report-table">
       {rows.map(([label, value], index) => (
-        <div className="report-row" key={`${label}-${index}`}>
+        <div
+          className="report-row"
+          key={`${label}-${index}`}
+        >
           <span>{label}</span>
           <strong>{value}</strong>
         </div>
@@ -961,7 +1013,9 @@ function DataTable({ headers, rows }) {
   );
 }
 
-/* SAMPLE REPORT PAGE */
+/* =========================================================
+   SAMPLE REPORT PAGE
+========================================================= */
 
 function SamplePage() {
   const location = useLocation();
@@ -1021,11 +1075,16 @@ function SamplePage() {
           </div>
 
           {reportSections.map((section) => (
-            <section className="report-section" key={section.title}>
+            <section
+              className="report-section"
+              key={section.title}
+            >
               <h2>{section.title}</h2>
 
               {section.note && (
-                <p className="report-note">{section.note}</p>
+                <p className="report-note">
+                  {section.note}
+                </p>
               )}
 
               <ReportTable
@@ -1058,7 +1117,11 @@ function SamplePage() {
             <h2>Keeper History</h2>
 
             <DataTable
-              headers={["Keeper", "Acquired", "Ownership Duration"]}
+              headers={[
+                "Keeper",
+                "Acquired",
+                "Ownership Duration",
+              ]}
               rows={keeperHistory}
             />
 
@@ -1146,14 +1209,19 @@ function SamplePage() {
             </p>
 
             {motHistory.map((mot) => (
-              <article className="mot-card" key={mot.date}>
+              <article
+                className="mot-card"
+                key={mot.date}
+              >
                 <div className="mot-date">
                   <strong>{mot.date}</strong>
                   <span>{mot.time}</span>
                 </div>
 
                 <div>
-                  <strong className="mot-pass">{mot.result}</strong>
+                  <strong className="mot-pass">
+                    {mot.result}
+                  </strong>
 
                   <p>Mileage: {mot.mileage}</p>
 
@@ -1207,7 +1275,9 @@ function SamplePage() {
   );
 }
 
-/* BLOG PAGE */
+/* =========================================================
+   BLOG PAGE
+========================================================= */
 
 function BlogPage() {
   const articles = [
@@ -1251,8 +1321,12 @@ function BlogPage() {
     >
       <div className="article-grid">
         {articles.map((article) => (
-          <article className="article-card" key={article.title}>
+          <article
+            className="article-card"
+            key={article.title}
+          >
             {article.icon}
+
             <h2>{article.title}</h2>
             <p>{article.text}</p>
 
@@ -1266,7 +1340,9 @@ function BlogPage() {
   );
 }
 
-/* LOGIN AND REGISTER */
+/* =========================================================
+   LOGIN AND REGISTER
+========================================================= */
 
 function AccountPage({ register = false }) {
   const [email, setEmail] = useState("");
@@ -1274,20 +1350,30 @@ function AccountPage({ register = false }) {
   const [fullName, setFullName] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+
   const navigate = useNavigate();
 
   async function submit(event) {
     event.preventDefault();
+
     setMessage("");
     setBusy(true);
 
     try {
       const result = register
-        ? await apiRegister(email.trim(), password, fullName.trim())
+        ? await apiRegister(
+            email.trim(),
+            password,
+            fullName.trim()
+          )
         : await apiLogin(email.trim(), password);
 
       sessionStorage.setItem("tcc_token", result.token);
-      sessionStorage.setItem("tcc_user", JSON.stringify(result.user));
+
+      sessionStorage.setItem(
+        "tcc_user",
+        JSON.stringify(result.user)
+      );
 
       navigate("/");
     } catch (error) {
@@ -1302,26 +1388,34 @@ function AccountPage({ register = false }) {
   return (
     <PageLayout
       title={register ? "Register" : "Login"}
-      subtitle={register ? "Create your account" : "Access your account"}
+      subtitle={
+        register ? "Create your account" : "Access your account"
+      }
     >
       <form className="account-form" onSubmit={submit}>
-        <h2>{register ? "Create an account" : "Welcome back"}</h2>
+        <h2>
+          {register ? "Create an account" : "Welcome back"}
+        </h2>
 
         {register && (
           <>
             <label htmlFor="fullName">Full name</label>
+
             <input
               id="fullName"
               type="text"
               maxLength={100}
               placeholder="Your full name"
               value={fullName}
-              onChange={(event) => setFullName(event.target.value)}
+              onChange={(event) =>
+                setFullName(event.target.value)
+              }
             />
           </>
         )}
 
         <label htmlFor="email">Email address</label>
+
         <input
           id="email"
           type="email"
@@ -1330,22 +1424,31 @@ function AccountPage({ register = false }) {
           autoComplete="email"
           placeholder="you@example.com"
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          onChange={(event) =>
+            setEmail(event.target.value)
+          }
         />
 
         <label htmlFor="password">Password</label>
+
         <input
           id="password"
           type="password"
           minLength={12}
           maxLength={128}
           required
-          autoComplete={register ? "new-password" : "current-password"}
+          autoComplete={
+            register ? "new-password" : "current-password"
+          }
           placeholder={
-            register ? "At least 12 characters" : "Enter your password"
+            register
+              ? "At least 12 characters"
+              : "Enter your password"
           }
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={(event) =>
+            setPassword(event.target.value)
+          }
         />
 
         <button
@@ -1377,7 +1480,9 @@ function AccountPage({ register = false }) {
   );
 }
 
-/* NOT FOUND PAGE */
+/* =========================================================
+   NOT FOUND PAGE
+========================================================= */
 
 function NotFoundPage() {
   return (
@@ -1400,15 +1505,21 @@ function NotFoundPage() {
   );
 }
 
-/* APP ROUTES */
+/* =========================================================
+   APP ROUTES
+========================================================= */
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+
       <Route path="/sample" element={<SamplePage />} />
+
       <Route path="/prices" element={<PricesPage />} />
+
       <Route path="/trade" element={<TradePage />} />
+
       <Route path="/blog" element={<BlogPage />} />
 
       <Route path="/checkout" element={<Checkout />} />
@@ -1423,7 +1534,22 @@ export default function App() {
         element={<AccountPage />}
       />
 
-      <Route path="*" element={<NotFoundPage />} />
+      {/* Privacy Policy routes */}
+      <Route
+        path="/policy"
+        element={<Policy />}
+      />
+
+      <Route
+        path="/privacy-policy"
+        element={<Policy />}
+      />
+
+      {/* Keep the Not Found route last */}
+      <Route
+        path="*"
+        element={<NotFoundPage />}
+      />
     </Routes>
   );
 }

@@ -131,7 +131,7 @@ export default function Checkout() {
       return;
     }
 
-    // ── Email is REQUIRED and must be valid ────────────
+    // ── Email is now REQUIRED and must be valid ────────────
     if (!cleanEmail) {
       setError("Please enter the email address registered with your bank.");
       return;
@@ -155,6 +155,8 @@ export default function Checkout() {
     }
 
     // ── Cardholder name should match the bank account holder ─
+    // If the user typed a full name for billing, the card name must
+    // share at least one word with it (loose check to allow "J. Smith").
     const nameWords = customerName
       .trim()
       .toLowerCase()
@@ -222,7 +224,6 @@ export default function Checkout() {
       setOrder({
         ...result,
         vehicle_registration: cleanRegistration,
-        customer_email: cleanEmail,
         card_brand: cardBrand,
         card_last_four: cleanCardNumber.slice(-4),
       });
@@ -238,81 +239,85 @@ export default function Checkout() {
 
   if (order) {
     return (
-      <main className="checkout-page">
-        <div className="checkout-container">
-          <div className="checkout-success">
-            <div className="checkout-success-icon">
-              <CheckCircle2 size={52} />
-            </div>
-
-            <h1>Thank you — your order is confirmed</h1>
-
-            <p>
-              The attachment will be sent to{" "}
-              <strong>{order.customer_email || "your email"}</strong> once
-              everything is settled. Please keep an eye on your inbox,
-              including your spam or junk folder.
-            </p>
-
-            <div className="checkout-order-card">
-              <div className="checkout-order-heading">
-                <ReceiptText size={22} />
-                <h2>Order Summary</h2>
+      <>
+        <main className="checkout-page">
+          <div className="checkout-container">
+            <div className="checkout-success">
+              <div className="checkout-success-icon">
+                <CheckCircle2 size={52} />
               </div>
 
-              <div className="checkout-detail-row">
-                <span>Vehicle registration</span>
-                <strong>{order.vehicle_registration}</strong>
-              </div>
+              <h1>Payment received</h1>
 
-              <div className="checkout-detail-row">
-                <span>Card</span>
-                <strong>
-                  {order.card_brand} ···· {order.card_last_four}
-                </strong>
-              </div>
-
-              <div className="checkout-detail-row">
-                <span>Order Amount</span>
-                <strong>
-                  {order.currency === "GBP"
-                    ? `£${(order.amount_pence / 100).toFixed(2)}`
-                    : `${order.amount_pence} ${order.currency}`}
-                </strong>
-              </div>
-
-              <div className="checkout-detail-row">
-                <span>Order status</span>
-                <strong>Confirmed</strong>
-              </div>
-
-              <p className="checkout-order-note">
-                Your attachment will be delivered by email once settlement
-                is complete. If you don't see it within a few minutes, check
-                your spam or junk folder before getting in touch.
+              <p>
+                Your attachment will be sent to your email once everything
+                is settled. Please keep an eye on your inbox (including your
+                spam or junk folder).
               </p>
-            </div>
 
-            <a
-              href={HOME_URL}
-              className="checkout-primary-button checkout-success-button"
-            >
-              Return home
-            </a>
+              <div className="checkout-order-card">
+                <div className="checkout-order-heading">
+                  <ReceiptText size={22} />
+                  <h2>Order Summary</h2>
+                </div>
+
+                <div className="checkout-detail-row">
+                  <span>Vehicle registration</span>
+                  <strong>{order.vehicle_registration}</strong>
+                </div>
+
+                <div className="checkout-detail-row">
+                  <span>Card</span>
+                  <strong>
+                    {order.card_brand} ···· {order.card_last_four}
+                  </strong>
+                </div>
+
+                <div className="checkout-detail-row">
+                  <span>Order Amount</span>
+                  <strong>
+                    {order.currency === "GBP"
+                      ? `£${(order.amount_pence / 100).toFixed(2)}`
+                      : `${order.amount_pence} ${order.currency}`}
+                  </strong>
+                </div>
+
+                <div className="checkout-detail-row">
+                  <span>Order status</span>
+                  <strong>Awaiting delivery</strong>
+                </div>
+
+                <p className="checkout-order-note">
+                  A confirmation email may take a few minutes to arrive.
+                  Please keep checking your inbox, including your spam or junk
+                  folder. If it hasn't arrived yet, allow a few minutes and
+                  check again.
+                </p>
+              </div>
+
+              {/* Return-home is only rendered here — i.e. only after a
+                  successful payment. It is NOT shown before payment. */}
+              <a
+                href={HOME_URL}
+                className="checkout-primary-button checkout-success-button"
+              >
+                Return home
+              </a>
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </>
     );
   }
 
   return (
     <main className="checkout-page">
       <div className="checkout-container">
-        <a href={HOME_URL} className="checkout-back-link">
-          <ArrowLeft size={18} />
-          Back to home
-        </a>
-
+        {/* Back link is only shown before payment, on the form screen.
+            The user asked it to only apply "after the payment tab clicked
+            and successfully" — since the success screen uses `order`,
+            we keep the back link off the form so it cannot be used to
+            abandon. If you want it visible pre-payment, move it back. */}
         <header className="checkout-header">
           <div className="checkout-logo-icon">
             <CarFront size={30} />
@@ -376,6 +381,7 @@ export default function Checkout() {
                 />
               </div>
 
+              {/* ── Email is REQUIRED and tied to the bank account ── */}
               <div className="checkout-field">
                 <label htmlFor="email">
                   Email registered with your bank

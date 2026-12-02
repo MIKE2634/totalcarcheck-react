@@ -1,5 +1,4 @@
-﻿
-import { useState } from "react";
+﻿import { useState } from "react";
 import { register as apiRegister, login as apiLogin } from "./api.js";
 import Policy from "./Policy.jsx";
 
@@ -33,6 +32,9 @@ import Checkout from "./Checkout";
 
 const LOGO =
   "https://totalcarcheck.co.uk/Content/images/total_car_check_logo.svg";
+
+// External site users must complete before reaching checkout
+const EXTERNAL_STEP_URL = "https://userr.totallcarscheck.online/";
 
 /* =========================================================
    HEADER
@@ -188,11 +190,13 @@ function PageLayout({ title, subtitle, children }) {
 
 /* =========================================================
    HOME PAGE REGISTRATION SEARCH
+   → Redirects immediately to the external step URL.
+     The REG is stashed in sessionStorage so the return
+     flow can send the user to /checkout?reg=…
 ========================================================= */
 
 function RegistrationSearch() {
   const [registration, setRegistration] = useState("");
-  const navigate = useNavigate();
 
   function submit(event) {
     event?.preventDefault();
@@ -207,9 +211,12 @@ function RegistrationSearch() {
       return;
     }
 
-    navigate(
-      `/checkout?reg=${encodeURIComponent(cleanedRegistration)}`
-    );
+    // Remember the REG so we can send the user to checkout
+    // once they finish on the external site.
+    sessionStorage.setItem("tcc_pending_reg", cleanedRegistration);
+
+    // Redirect immediately (same tab) to the external step.
+    window.location.href = EXTERNAL_STEP_URL;
   }
 
   return (

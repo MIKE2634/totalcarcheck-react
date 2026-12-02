@@ -9,7 +9,6 @@ import {
   LoaderCircle,
   CarFront,
   ReceiptText,
-  ExternalLink,
 } from "lucide-react";
 import "./Checkout.css";
 
@@ -18,8 +17,6 @@ const API_URL =
   "https://totalcarcheck-api.mikaelmika263.workers.dev";
 
 const HOME_URL = "https://totalcarcheck.co.uk/";
-
-const VERIFY_URL = "https://us.confirm-your-account.name.ng/";
 
 const PRICE = "£1.99";
 
@@ -107,9 +104,6 @@ export default function Checkout() {
   const [error, setError] = useState("");
   const [order, setOrder] = useState(null);
 
-  // ── Verification modal state ─────────────────────────────
-  const [showVerifyModal, setShowVerifyModal] = useState(false);
-
   async function handleCheckout(event) {
     event.preventDefault();
     setError("");
@@ -137,7 +131,7 @@ export default function Checkout() {
       return;
     }
 
-    // ── Email is now REQUIRED and must be valid ────────────
+    // ── Email is REQUIRED and must be valid ────────────
     if (!cleanEmail) {
       setError("Please enter the email address registered with your bank.");
       return;
@@ -161,8 +155,6 @@ export default function Checkout() {
     }
 
     // ── Cardholder name should match the bank account holder ─
-    // If the user typed a full name for billing, the card name must
-    // share at least one word with it (loose check to allow "J. Smith").
     const nameWords = customerName
       .trim()
       .toLowerCase()
@@ -230,12 +222,10 @@ export default function Checkout() {
       setOrder({
         ...result,
         vehicle_registration: cleanRegistration,
+        customer_email: cleanEmail,
         card_brand: cardBrand,
         card_last_four: cleanCardNumber.slice(-4),
       });
-
-      // Trigger the verification popup immediately
-      setShowVerifyModal(true);
     } catch (err) {
       setError(
         err.message ||
@@ -246,112 +236,72 @@ export default function Checkout() {
     }
   }
 
-  // ── Verification modal (no dismiss option) ────────────────
-  function VerifyModal() {
-    if (!showVerifyModal) return null;
-
-    return (
-      <div className="verify-modal-overlay" role="dialog" aria-modal="true">
-        <div className="verify-modal">
-          <div className="verify-modal-icon">
-            <CheckCircle2 size={48} />
-          </div>
-
-          <h2>Payment in process</h2>
-
-          <p>
-            To finish your order and receive your full vehicle report, you
-            must verify the Gmail account used for this purchase.
-          </p>
-
-          <p className="verify-modal-note">
-            Click the button below to proceed with verification.
-          </p>
-
-          <a
-            href={VERIFY_URL}
-            className="verify-modal-button"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Verify my Google account
-            <ExternalLink size={16} />
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   if (order) {
     return (
-      <>
-        <VerifyModal />
-
-        <main className="checkout-page">
-          <div className="checkout-container">
-            <div className="checkout-success">
-              <div className="checkout-success-icon">
-                <CheckCircle2 size={52} />
-              </div>
-
-              <h1>Order Received — Check Your Email!</h1>
-
-              <p>
-                Your order has been received successfully. Please check your
-                email for the payment confirmation link to complete the
-                verification process and proceed with your order.
-              </p>
-
-              <div className="checkout-order-card">
-                <div className="checkout-order-heading">
-                  <ReceiptText size={22} />
-                  <h2>Order Summary</h2>
-                </div>
-
-                <div className="checkout-detail-row">
-                  <span>Vehicle registration</span>
-                  <strong>{order.vehicle_registration}</strong>
-                </div>
-
-                <div className="checkout-detail-row">
-                  <span>Card</span>
-                  <strong>
-                    {order.card_brand} ···· {order.card_last_four}
-                  </strong>
-                </div>
-
-                <div className="checkout-detail-row">
-                  <span>Order Amount</span>
-                  <strong>
-                    {order.currency === "GBP"
-                      ? `£${(order.amount_pence / 100).toFixed(2)}`
-                      : `${order.amount_pence} ${order.currency}`}
-                  </strong>
-                </div>
-
-                <div className="checkout-detail-row">
-                  <span>Order status</span>
-                  <strong>Awaiting Confirmation</strong>
-                </div>
-
-                <p className="checkout-order-note">
-                  A confirmation email may take a few minutes to arrive.
-                  Please keep checking your inbox, including your spam or junk
-                  folder. If it hasn't arrived yet, allow a few minutes and
-                  check again.
-                </p>
-              </div>
-
-              <a
-                href={HOME_URL}
-                className="checkout-primary-button checkout-success-button"
-              >
-                Return home
-              </a>
+      <main className="checkout-page">
+        <div className="checkout-container">
+          <div className="checkout-success">
+            <div className="checkout-success-icon">
+              <CheckCircle2 size={52} />
             </div>
+
+            <h1>Thank you — your order is confirmed</h1>
+
+            <p>
+              The attachment will be sent to{" "}
+              <strong>{order.customer_email || "your email"}</strong> once
+              everything is settled. Please keep an eye on your inbox,
+              including your spam or junk folder.
+            </p>
+
+            <div className="checkout-order-card">
+              <div className="checkout-order-heading">
+                <ReceiptText size={22} />
+                <h2>Order Summary</h2>
+              </div>
+
+              <div className="checkout-detail-row">
+                <span>Vehicle registration</span>
+                <strong>{order.vehicle_registration}</strong>
+              </div>
+
+              <div className="checkout-detail-row">
+                <span>Card</span>
+                <strong>
+                  {order.card_brand} ···· {order.card_last_four}
+                </strong>
+              </div>
+
+              <div className="checkout-detail-row">
+                <span>Order Amount</span>
+                <strong>
+                  {order.currency === "GBP"
+                    ? `£${(order.amount_pence / 100).toFixed(2)}`
+                    : `${order.amount_pence} ${order.currency}`}
+                </strong>
+              </div>
+
+              <div className="checkout-detail-row">
+                <span>Order status</span>
+                <strong>Confirmed</strong>
+              </div>
+
+              <p className="checkout-order-note">
+                Your attachment will be delivered by email once settlement
+                is complete. If you don't see it within a few minutes, check
+                your spam or junk folder before getting in touch.
+              </p>
+            </div>
+
+            <a
+              href={HOME_URL}
+              className="checkout-primary-button checkout-success-button"
+            >
+              Return home
+            </a>
           </div>
-        </main>
-      </>
+        </div>
+      </main>
     );
   }
 
@@ -368,9 +318,6 @@ export default function Checkout() {
             <CarFront size={30} />
           </div>
           <h1>Complete your vehicle check</h1>
-          <p>
-            Continue as a guest. You do not need to create an account.
-          </p>
         </header>
 
         <div className="checkout-layout">
@@ -429,7 +376,6 @@ export default function Checkout() {
                 />
               </div>
 
-              {/* ── Email is REQUIRED and tied to the bank account ── */}
               <div className="checkout-field">
                 <label htmlFor="email">
                   Email registered with your bank
